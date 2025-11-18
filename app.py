@@ -62,7 +62,7 @@ df = load_data()
 st.sidebar.title("🌱 Navigation")
 page = st.sidebar.radio(
     "Go to:",
-    ["Home", "Visualizations", "Model Training", "Recommendations"]
+    ["Home", "Visualizations", "Recommendations"]
 )
 
 st.sidebar.markdown("---")
@@ -106,41 +106,6 @@ elif page == "Visualizations":
         fig, ax = plt.subplots(figsize=(7, 4))
         sns.histplot(df["rating"], bins=25, ax=ax)
         st.pyplot(fig)
-
-
-# -----------------------------------------
-# MODEL TRAINING PAGE
-# -----------------------------------------
-elif page == "Model Training":
-    st.header("🤖 Model Training & Evaluation")
-
-    target = st.selectbox("Select target variable:", ["price", "rating", "carbon_footprint"])
-    features = [col for col in df.columns if df[col].dtype != "object" and col != target]
-
-    X = df[features]
-    y = df[target]
-
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-    # Scaling
-    scaler = StandardScaler()
-    X_train_scaled = scaler.fit_transform(X_train)
-    X_test_scaled = scaler.transform(X_test)
-
-    # Models
-    lr = LinearRegression()
-    rf = RandomForestRegressor()
-
-    lr.fit(X_train_scaled, y_train)
-    rf.fit(X_train, y_train)
-
-    lr_pred = lr.predict(X_test_scaled)
-    rf_pred = rf.predict(X_test)
-
-    # Display Results
-    st.subheader("📈 Model Performance")
-    st.write("**Linear Regression R²:**", round(r2_score(y_test, lr_pred), 3))
-    st.write("**Random Forest R²:**", round(r2_score(y_test, rf_pred), 3))
 
 
 # -----------------------------------------
